@@ -1,0 +1,12 @@
+{
+  "name": "dimasuharchuk/micro-toolbar",
+  "description": "A lightweight Drupal administration toolbar with optional icon-only display.",
+  "type": "drupal-module",
+  "license": "MIT",
+  "require": {
+    "drupal/core": "^11.1 || ^12"
+  },
+  "extra": {
+    "installer-name": "micro_toolbar"
+  }
+}
