@@ -10,11 +10,13 @@ use Drupal\KernelTests\KernelTestBase;
 use Drupal\Core\Session\AccountProxyInterface;
 use Drupal\micro_toolbar\Hook\MicroToolbarHooks;
 use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 
 /**
  * Tests toolbar visibility, menu access, rendering, and configuration.
  */
 #[Group('micro_toolbar')]
+#[RunTestsInSeparateProcesses]
 class MicroToolbarTest extends KernelTestBase {
 
   /**
@@ -69,6 +71,7 @@ class MicroToolbarTest extends KernelTestBase {
     $this->container->get('router.builder')->rebuild();
     $this->container->get('plugin.manager.menu.link')->rebuild();
     $this->setAccount(TRUE, TRUE);
+
     foreach (['icons_and_labels', 'icons_only'] as $mode) {
       $this->container->get('state')->set('micro_toolbar.display_mode', $mode);
       $page_top = [];
@@ -93,7 +96,7 @@ class MicroToolbarTest extends KernelTestBase {
     $this->installConfig(['system']);
     $this->container->get('router.builder')->rebuild();
     $this->container->get('plugin.manager.menu.link')->rebuild();
-    $account = $this->createMock(AccountInterface::class);
+    $account = $this->createStub(AccountInterface::class);
     $account->method('id')->willReturn(2);
     $account->method('isAuthenticated')->willReturn(TRUE);
     $account->method('hasPermission')->willReturnCallback(
@@ -155,7 +158,7 @@ class MicroToolbarTest extends KernelTestBase {
    * Sets an account with controlled authentication and permissions.
    */
   private function setAccount(bool $authenticated, bool $allowed): void {
-    $account = $this->createMock(AccountInterface::class);
+    $account = $this->createStub(AccountInterface::class);
     $account->method('id')->willReturn($authenticated ? 2 : 0);
     $account->method('isAuthenticated')->willReturn($authenticated);
     $account->method('isAnonymous')->willReturn(!$authenticated);

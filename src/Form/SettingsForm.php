@@ -14,26 +14,24 @@ use Drupal\Core\Form\FormStateInterface;
 final class SettingsForm extends FormBase {
 
   /**
-   * Constructs the settings form.
-   *
-   * @param \Drupal\Core\State\StateInterface $state
-   *   The site state.
-   * @param \Drupal\Core\Cache\CacheTagsInvalidatorInterface $cacheTagsInvalidator
-   *   The cache tags invalidator.
+   * The site state.
    */
-  public function __construct(
-    private readonly StateInterface $state,
-    private readonly CacheTagsInvalidatorInterface $cacheTagsInvalidator,
-  ) {}
+  protected StateInterface $state;
+
+  /**
+   * Invalidates cached toolbar settings.
+   */
+  protected CacheTagsInvalidatorInterface $cacheTagsInvalidator;
 
   /**
    * {@inheritdoc}
    */
-  public static function create(ContainerInterface $container): static {
-    return new static(
-      $container->get('state'),
-      $container->get('cache_tags.invalidator'),
-    );
+  public static function create(ContainerInterface $container): SettingsForm {
+    $instance = parent::create($container);
+    $instance->state = $container->get('state');
+    $instance->cacheTagsInvalidator = $container->get('cache_tags.invalidator');
+
+    return $instance;
   }
 
   /**
@@ -64,6 +62,7 @@ final class SettingsForm extends FormBase {
       '#value' => $this->t('Save settings'),
       '#button_type' => 'primary',
     ];
+
     return $form;
   }
 
