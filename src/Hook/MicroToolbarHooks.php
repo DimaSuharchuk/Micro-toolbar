@@ -7,6 +7,7 @@ use Drupal\Core\Cache\CacheableMetadata;
 use Drupal\Core\Hook\Attribute\Hook;
 use Drupal\Core\Menu\MenuTreeParameters;
 use Drupal\Core\Session\AccountProxyInterface;
+use Drupal\Core\Theme\Icon\IconDefinition;
 use Drupal\Core\Url;
 use Symfony\Component\DependencyInjection\Attribute\AutowireServiceClosure;
 
@@ -79,8 +80,7 @@ final readonly class MicroToolbarHooks {
     }
 
     $menu_tree = ($this->menuTree)();
-    $parameters = new MenuTreeParameters();
-    $parameters = $parameters
+    $parameters = (new MenuTreeParameters())
       ->setRoot('system.admin')
       ->excludeRoot()
       ->setTopLevelOnly()
@@ -142,7 +142,7 @@ final readonly class MicroToolbarHooks {
       return [];
     }
 
-    if (!($this->iconPackManager)()->getIcon($pack_id . ':' . $icon_id)) {
+    if (!($this->iconPackManager)()->getIcon(IconDefinition::createIconId($pack_id, $icon_id))) {
       return [];
     }
 

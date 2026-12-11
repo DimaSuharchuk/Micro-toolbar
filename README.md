@@ -1,8 +1,7 @@
 # Micro Toolbar
 
 A lightweight Drupal administration toolbar with icons and labels or an
-icon-only display mode. Requires Drupal 11.1 or later within Drupal 11, or
-Drupal 12.
+icon-only display mode.
 
 ## Installation
 
@@ -10,7 +9,7 @@ Run these commands from your Drupal project's root directory:
 
 ```bash
 composer config repositories.micro-toolbar vcs https://github.com/DimaSuharchuk/Micro-toolbar
-composer require dimasuharchuk/micro-toolbar:^1.0
+composer require dimasuharchuk/micro-toolbar:^2.0
 vendor/bin/drush en micro_toolbar -y
 ```
 
@@ -29,7 +28,7 @@ State API and are not included in configuration exports.
 
 ## Providing icons
 
-On Drupal 11.1+, Micro Toolbar reads the same `options.icon` structure as core
+Micro Toolbar reads the same `options.icon` structure as core
 Navigation. Define a standard core Icon API pack in `MODULE.icons.yml`, then
 reference it from `MODULE.links.menu.yml`:
 

@@ -4,7 +4,8 @@
   "type": "drupal-module",
   "license": "MIT",
   "require": {
-    "drupal/core": "^11.1 || ^12"
+    "php": ">=8.3",
+    "drupal/core": "^11.4 || ^12"
   },
   "extra": {
     "installer-name": "micro_toolbar"
